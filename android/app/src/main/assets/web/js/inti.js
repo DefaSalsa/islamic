@@ -506,6 +506,7 @@
     </div>`.s;
   }
 
+  let posisiRiwayat = 0, arahPaksa = 0, gantiBaru = false, indeksMenuSebelum = -1;
   async function arahkan(arah = 1) {
     const nomor = ++nomorNavigasi;
     bersihkanHalaman();
@@ -566,7 +567,12 @@
       if (def.mulai) await def.mulai(ctx);
       if (nomor !== nomorNavigasi) return;
       window.scrollTo(0, 0);
-      animasiMasuk(isi, arah);
+      // Pindah ke menu yang lebih kiri juga menggeser ke kiri
+      const idxMenu = def.menu && Aplikasi.akun ? menuUntuk(Aplikasi.akun).findIndex(m => m[0] === def.menu) : -1;
+      let arahAkhir = arah;
+      if (arahAkhir === 1 && idxMenu !== -1 && indeksMenuSebelum !== -1 && idxMenu < indeksMenuSebelum) arahAkhir = -1;
+      indeksMenuSebelum = idxMenu;
+      animasiMasuk(isi, arahAkhir);
     } catch (e) {
       if (nomor !== nomorNavigasi) return;
       if (e instanceof GalatApi && e.kode === 401) return;
@@ -597,12 +603,33 @@
 
     mulai() {
       bangunKerangka();
-      window.addEventListener('hashchange', () => arahkan(1));
+      try { history.replaceState({ i: 0 }, ''); } catch (e) {}
+      window.addEventListener('hashchange', () => {
+        // Arah animasi dari riwayat: mundur (tombol kembali) ke kiri, maju ke kanan
+        const st = history.state;
+        let a = 1;
+        if (st && typeof st.i === 'number') { a = st.i < posisiRiwayat ? -1 : 1; posisiRiwayat = st.i; }
+        else {
+          if (!gantiBaru) posisiRiwayat++;
+          try { history.replaceState({ i: posisiRiwayat }, ''); } catch (e) {}
+        }
+        gantiBaru = false;
+        if (arahPaksa) { a = arahPaksa; arahPaksa = 0; }
+        arahkan(a);
+      });
+      // Tautan "Kembali" (teks atau panah kiri) selalu menggeser ke kiri
+      document.addEventListener('click', e => {
+        const a = e.target.closest && e.target.closest('a[href^="#/"]');
+        if (a && (/kembali/i.test(a.textContent) || a.querySelector('.fa-arrow-left, .fa-chevron-left, .fa-angle-left'))) {
+          arahPaksa = -1;
+          setTimeout(() => { arahPaksa = 0; }, 300);
+        }
+      }, true);
       arahkan(1);
     },
     pergi(jalur, ganti) {
       const baru = '#' + jalur;
-      if (ganti) location.replace(location.pathname + location.search + baru);
+      if (ganti) { gantiBaru = true; location.replace(location.pathname + location.search + baru); }
       else if (location.hash === baru) arahkan(1);
       else location.hash = baru;
     },
