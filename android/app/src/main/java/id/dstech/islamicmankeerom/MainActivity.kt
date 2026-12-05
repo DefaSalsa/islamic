@@ -117,7 +117,22 @@ class MainActivity : Activity() {
                 pilihBerkasCb?.onReceiveValue(null)
                 pilihBerkasCb = callback
                 return try {
-                    startActivityForResult(params.createIntent(), REQ_BERKAS)
+                    val tipe = params.acceptTypes.filter { it.isNotBlank() }
+                    val lembar = tipe.any { it.contains("csv", true) || it.contains("xlsx", true) || it.contains("spreadsheet", true) }
+                    val intent = if (lembar) {
+                        // Pemilih berkas hanya mengenali tipe MIME. CSV dan XLSX dilaporkan dengan banyak tipe berbeda, jadi semua tipe lembar kerja disebut.
+                        Intent(Intent.ACTION_GET_CONTENT).apply {
+                            addCategory(Intent.CATEGORY_OPENABLE)
+                            type = "*/*"
+                            putExtra(Intent.EXTRA_MIME_TYPES, arrayOf(
+                                "text/csv", "text/comma-separated-values", "application/csv", "text/plain",
+                                "application/vnd.ms-excel",
+                                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                                "application/octet-stream"
+                            ))
+                        }
+                    } else params.createIntent()
+                    startActivityForResult(intent, REQ_BERKAS)
                     true
                 } catch (e: Exception) {
                     pilihBerkasCb = null
