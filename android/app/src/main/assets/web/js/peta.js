@@ -21,7 +21,7 @@
       <button type="button" data-tombol-gps class="btn-press inline-flex items-center gap-2 rounded-xl border border-teal-600 px-4 py-2 font-bold text-teal-700 hover:bg-teal-50 dark:border-teal-500 dark:text-teal-400 dark:hover:bg-teal-950"><i class="fa-solid fa-location-crosshairs"></i> Pakai lokasi saya</button>
       <span class="text-zinc-500 dark:text-zinc-400">Klik peta atau geser penanda untuk memilih.</span>
     </div>
-    <div class="grid gap-4 md:grid-cols-2">
+    <div class="grid grid-cols-2 gap-4">
       <label class="block text-sm"><span class="mb-1 block font-semibold">Latitude</span>
         <input data-lat name="lat" inputmode="decimal" value="${lat ?? ''}" class="${kotak}"></label>
       <label class="block text-sm"><span class="mb-1 block font-semibold">Longitude</span>
