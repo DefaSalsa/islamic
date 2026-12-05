@@ -37,11 +37,13 @@
     <button id="hapusSemua" type="button" ${adaHapus ? '' : 'disabled'} class="inline-flex items-center gap-2 rounded-xl border border-red-300 px-4 py-2 text-sm font-semibold text-red-600 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-red-900 dark:text-red-400 dark:hover:bg-red-950"><i class="fa-solid fa-trash"></i> Hapus semua ${label}</button>
   </div>
 
+  <div class="space-y-3 md:hidden">
+      <button type="button" data-buka-form="wadahAkun" class="w-full rounded-xl bg-teal-600 py-3 font-bold text-white shadow hover:bg-teal-700 dark:bg-teal-500 dark:text-black dark:hover:bg-teal-400 md:hidden"><i class="fa-solid fa-user-plus mr-1"></i> Tambah ${label}</button>
+      <button type="button" data-buka-form="wadahImpor" class="w-full rounded-xl bg-teal-600 py-3 font-bold text-white shadow hover:bg-teal-700 dark:bg-teal-500 dark:text-black dark:hover:bg-teal-400 md:hidden"><i class="fa-solid fa-file-excel mr-1"></i> Impor dari Excel</button>
+  </div>
+
   <div class="grid gap-6 md:grid-cols-[360px_1fr]">
     <div class="flex h-fit flex-col gap-6">
-      <button type="button" data-buka-form="wadahAkun" class="mb-4 w-full rounded-xl bg-teal-600 py-3 font-bold text-white shadow hover:bg-teal-700 dark:bg-teal-500 dark:text-black dark:hover:bg-teal-400 md:hidden"><i class="fa-solid fa-user-plus mr-1"></i> Tambah ${label}</button>
-      <button type="button" data-buka-form="wadahImpor" class="mb-4 w-full rounded-xl bg-teal-600 py-3 font-bold text-white shadow hover:bg-teal-700 dark:bg-teal-500 dark:text-black dark:hover:bg-teal-400 md:hidden"><i class="fa-solid fa-file-excel mr-1"></i> Impor dari Excel</button>
-
       <div id="wadahAkun" class="form-hp ${modeForm ? 'buka' : ''} ${kartu}">
       <button type="button" data-tutup-form class="mb-4 inline-flex items-center gap-2 text-sm font-semibold text-teal-700 dark:text-teal-400 md:hidden"><i class="fa-solid fa-arrow-left"></i> Kembali</button>
       <h2 class="mb-4 text-lg font-bold"><i class="fa-solid fa-user-plus mr-1 text-teal-600 dark:text-teal-400"></i> ${f.id ? 'Ubah ' : 'Tambah '}${label}</h2>
@@ -80,7 +82,7 @@
           File harus punya baris header berisi kolom <code class="font-mono">nama</code>${tab === 'guru' ? '' : html`, <code class="font-mono">kelas</code>`}, dan <code class="font-mono">password</code>. Urutan kolom bebas. Username dibuat otomatis dari nama. Password wajib diisi, minimal 6 karakter.
         </p>
         <form id="formImpor" class="space-y-4">
-          <input type="file" name="berkas" id="berkasInput" accept=".csv,.xlsx" class="block w-full text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-teal-600 file:px-4 file:py-2 file:font-semibold file:text-white hover:file:bg-teal-700 dark:file:bg-teal-500 dark:file:text-black">
+          <input type="file" name="berkas" id="berkasInput" accept=".csv,.xlsx,text/csv,text/comma-separated-values,application/csv,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" class="block w-full text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-teal-600 file:px-4 file:py-2 file:font-semibold file:text-white hover:file:bg-teal-700 dark:file:bg-teal-500 dark:file:text-black">
           <button class="w-full rounded-xl border border-teal-600 py-2.5 font-bold text-teal-700 hover:bg-teal-50 dark:border-teal-500 dark:text-teal-400 dark:hover:bg-teal-950"><i class="fa-solid fa-upload mr-1"></i> Impor ${label}</button>
         </form>
         <div class="flex flex-col gap-2 text-sm">
