@@ -37,21 +37,29 @@ jobs:
           npm install --no-audit --no-fund
           node siapkan-aset.mjs
 
+      - name: Pasang ImageMagick
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq imagemagick
+          command -v magick || command -v convert
+
       - name: Salin logo ke tampilan
         run: |
           source ./build.env
           test -f "$APP_LOGO" || { echo "::error::$APP_LOGO belum ada di folder utama repo"; exit 1; }
           mkdir -p android/app/src/main/assets/web/img
-          convert "$APP_LOGO" -resize 256x256 android/app/src/main/assets/web/img/logo.png
+          IM=$(command -v magick || command -v convert)
+          "$IM" "$APP_LOGO" -resize 256x256 android/app/src/main/assets/web/img/logo.png
 
       - name: Buat ikon aplikasi dari logo
         run: |
           source ./build.env
           test -f "$APP_LOGO" || { echo "::error::$APP_LOGO (PNG persegi, minimal 512x512) belum ada di folder utama repo"; exit 1; }
+          IM=$(command -v magick || command -v convert)
           declare -A UKURAN=([mdpi]=48 [hdpi]=72 [xhdpi]=96 [xxhdpi]=144 [xxxhdpi]=192)
           for k in "${!UKURAN[@]}"; do
             mkdir -p "android/app/src/main/res/mipmap-$k"
-            convert "$APP_LOGO" -resize "${UKURAN[$k]}x${UKURAN[$k]}" "android/app/src/main/res/mipmap-$k/ic_launcher.png"
+            "$IM" "$APP_LOGO" -resize "${UKURAN[$k]}x${UKURAN[$k]}" "android/app/src/main/res/mipmap-$k/ic_launcher.png"
           done
 
       - name: Siapkan keystore
