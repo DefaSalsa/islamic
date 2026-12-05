@@ -1,0 +1,59 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+// Konfigurasi aplikasi dibaca dari build.env di folder utama (format KEY="nilai", baris # diabaikan)
+def props = [:]
+rootProject.file('../build.env').eachLine('UTF-8') { baris ->
+    def m = baris =~ /^\s*([A-Z_]+)\s*=\s*"?([^"#]*?)"?\s*(#.*)?$/
+    if (m.matches()) props[m.group(1)] = m.group(2)
+}
+
+android {
+    namespace 'id.dstech.islamicmankeerom'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId props['APP_PACKAGE']
+        minSdk 26
+        targetSdk 34
+        versionCode props['VERSION_CODE'].toInteger()
+        versionName props['VERSION_NAME']
+        resValue 'string', 'app_name', props['APP_NAME']
+        buildConfigField 'String', 'BACKEND_URL', "\"${props['BACKEND_URL']}\""
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    // Keystore (keystore.jks, dibuat dari keystore.b64 saat build) dan passwordnya dibaca dari build.env
+    def ksFile = rootProject.file('../keystore.jks')
+    signingConfigs {
+        release {
+            if (ksFile.exists()) {
+                storeFile ksFile
+                storePassword props['KEYSTORE_PASSWORD']
+                keyAlias props['KEY_ALIAS']
+                keyPassword props['KEYSTORE_PASSWORD']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig ksFile.exists() ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+}
