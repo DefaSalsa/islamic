@@ -1,0 +1,72 @@
+/* Gaya bersama: warna aksen (variabel --teal-*), animasi, dan tampilan laptop. Diambil dari kerangka lama. */
+:root { --teal-50: 240 253 250; --teal-100: 204 251 241; --teal-200: 153 246 228; --teal-300: 94 234 212; --teal-400: 45 212 191; --teal-500: 20 184 166; --teal-600: 13 148 136; --teal-700: 15 118 110; --teal-800: 17 94 89; --teal-900: 19 78 74; --teal-950: 4 47 46; }
+.dark { --teal-50: 23 37 84; --teal-100: 30 58 138; --teal-200: 30 64 175; --teal-300: 147 197 253; --teal-400: 96 165 250; --teal-500: 59 130 246; --teal-600: 37 99 235; --teal-700: 29 78 216; --teal-800: 30 64 175; --teal-900: 30 58 138; --teal-950: 23 37 84; }
+    html, body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { scrollbar-width: none; }
+
+    @keyframes fadeUp { from { opacity:0; transform:translateY(14px) } to { opacity:1; transform:none } }
+    @keyframes pop { 0% { opacity:0; transform:scale(.9) } 70% { opacity:1; transform:scale(1.04) } 100% { transform:scale(1) } }
+    @keyframes shake { 0%,100% { transform:translateX(0) } 20%,60% { transform:translateX(-8px) } 40%,80% { transform:translateX(8px) } }
+    @keyframes slideL { from { opacity:0; transform:translateX(-28px) } to { opacity:1; transform:none } }
+    @keyframes slideR { from { opacity:0; transform:translateX(28px) } to { opacity:1; transform:none } }
+    @keyframes zoomIn { from { opacity:0; transform:scale(.55) rotate(-10deg) } to { opacity:1; transform:none } }
+    @keyframes spinIn { from { opacity:0; transform:rotate(-200deg) scale(.4) } to { opacity:1; transform:none } }
+    @keyframes bounceY { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-6px) } }
+    @keyframes wiggle { 0%,100% { transform:rotate(0) } 25% { transform:rotate(-12deg) } 75% { transform:rotate(12deg) } }
+    @keyframes glow { 0%,100% { box-shadow:0 0 0 0 rgba(13,148,136,0) } 50% { box-shadow:0 0 22px 3px rgba(13,148,136,.35) } }
+    @keyframes ringPulse { 0% { box-shadow:0 0 0 0 rgba(13,148,136,.5) } 100% { box-shadow:0 0 0 22px rgba(13,148,136,0) } }
+    @keyframes countUp { from { opacity:0; transform:translateY(10px) scale(.9) } to { opacity:1; transform:none } }
+    @keyframes floatIkon { 0%,100% { transform:translateY(0) rotate(-6deg) } 50% { transform:translateY(-6px) rotate(6deg) } }
+
+    .anim-fade-up { animation: fadeUp .5s cubic-bezier(.2,.8,.2,1) both; }
+    .anim-pop { animation: pop .4s cubic-bezier(.2,.8,.2,1) both; }
+    .anim-shake { animation: shake .45s ease-in-out; }
+    .anim-slide-l { animation: slideL .5s cubic-bezier(.2,.8,.2,1) both; }
+    .anim-slide-r { animation: slideR .5s cubic-bezier(.2,.8,.2,1) both; }
+    .anim-zoom-in { animation: zoomIn .6s cubic-bezier(.2,.8,.2,1) both; }
+    .anim-spin-in { animation: spinIn .8s cubic-bezier(.2,.8,.2,1) both; }
+    .anim-count-up { animation: countUp .7s cubic-bezier(.2,.8,.2,1) both; }
+    .anim-bounce { animation: bounceY 2.4s ease-in-out infinite; }
+    .anim-float { animation: floatIkon 3.2s ease-in-out infinite; }
+    .anim-wiggle { animation: wiggle .6s ease-in-out; }
+    .anim-glow { animation: glow 2.6s ease-in-out infinite; }
+    .anim-ring-pulse { animation: ringPulse 1.6s ease-out 3; }
+    .anim-delay-1 { animation-delay: .1s !important; }
+    .anim-delay-2 { animation-delay: .2s !important; }
+    .anim-delay-3 { animation-delay: .3s !important; }
+    .hover-wiggle:hover i { animation: wiggle .6s ease-in-out; }
+    .hover-lift { transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease; }
+    .hover-lift:hover { transform: translateY(-3px); box-shadow: 0 10px 24px -8px rgba(13,148,136,.35); }
+    .btn-press { transition: transform .15s ease, background-color .3s ease, opacity .3s ease; }
+    .btn-press:active { transform: scale(.95); }
+    .stagger > * { animation: fadeUp .45s cubic-bezier(.2,.8,.2,1) both; }
+    .stagger > *:nth-child(n+2) { animation-delay: .06s; }
+    .stagger > *:nth-child(n+4) { animation-delay: .12s; }
+    html.theme-switching, html.theme-switching * { transition: background-color .45s ease, color .45s ease, border-color .45s ease !important; }
+
+    /* HP: skala kecil */
+    @media (max-width: 767.98px) { html { font-size: 14px; } }
+
+    /* HP: form halaman. Form tersembunyi sampai tombolnya ditekan, lalu tampil sebagai satu halaman. */
+    @media (max-width: 767.98px) {
+      .form-hp:not(.buka) { display: none; }
+      #isiHalaman:has(.form-hp.buka) *:not(.form-hp.buka):not(:has(.form-hp.buka)):not(.form-hp.buka *) { display: none; }
+    }
+
+    /* Panel tema */
+    #panelTema { transform-origin: top right; opacity: 0; transform: translateY(-8px) scale(.95); visibility: hidden; pointer-events: none; transition: opacity .2s ease, transform .2s cubic-bezier(.2, .8, .2, 1), visibility 0s .2s; }
+    #panelTema.buka { opacity: 1; transform: none; visibility: visible; pointer-events: auto; transition: opacity .2s ease, transform .2s cubic-bezier(.2, .8, .2, 1), visibility 0s; }
+    #panelTema.buka .kotak-aksen { animation: aksenMuncul .35s cubic-bezier(.2, .8, .2, 1) backwards; animation-delay: calc(var(--i) * 14ms + 60ms); }
+    @keyframes aksenMuncul { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: scale(1); } }
+    .kotak-aksen { transition: transform .15s ease; }
+    .kotak-aksen:hover { transform: scale(1.15); }
+    .kotak-aksen[aria-pressed="true"] { outline: 2px solid var(--c); outline-offset: 2px; }
+    .kotak-aksen .centang { opacity: 0; transform: scale(.3); transition: opacity .2s, transform .25s cubic-bezier(.3, 1.6, .5, 1); }
+    .kotak-aksen[aria-pressed="true"] .centang { opacity: 1; transform: scale(1); }
+    html.ganti-tema *, html.ganti-tema *::before, html.ganti-tema *::after { transition: background-color .35s ease, color .35s ease, border-color .35s ease, fill .35s ease; }
+    @media (prefers-reduced-motion: reduce) {
+      #panelTema, #panelTema.buka, .kotak-aksen, .kotak-aksen .centang, #geserMode { transition: none; }
+      #panelTema.buka .kotak-aksen { animation: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
