@@ -1,0 +1,13 @@
+# Dibuat oleh GitHub Actions
+android/app/src/main/assets/web/app.css
+android/app/src/main/assets/web/vendor/
+android/app/src/main/assets/web/img/logo.png
+android/app/src/main/res/mipmap-*/
+tools/node_modules/
+tools/package-lock.json
+android/.gradle/
+android/build/
+android/app/build/
+backend/data/
+backend/uploads/
+keystore.jks
