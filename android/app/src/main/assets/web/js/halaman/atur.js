@@ -116,10 +116,10 @@
           <input id="cariAtur" type="search" placeholder="Nama atau username" aria-label="Cari" class="${kotakKecil}">
         </label>
         ${tab === 'murid'
-          ? html`<label class="w-[calc(50%-.375rem)] space-y-1 text-xs font-semibold text-zinc-500 dark:text-zinc-400 md:w-auto">Kelas
+          ? html`<label class="col-span-2 w-full space-y-1 text-xs font-semibold text-zinc-500 dark:text-zinc-400 md:col-span-1 md:w-auto">Kelas
               <select id="filterAtur" class="${kotakKecil}"><option value="">Semua</option>${kelasAda.map((k) => html`<option value="${k}">${k}</option>`)}</select>
             </label>`
-          : html`<label class="w-[calc(50%-.375rem)] space-y-1 text-xs font-semibold text-zinc-500 dark:text-zinc-400 md:w-auto">Lokasi
+          : html`<label class="col-span-2 w-full space-y-1 text-xs font-semibold text-zinc-500 dark:text-zinc-400 md:col-span-1 md:w-auto">Lokasi
               <select id="filterAtur" class="${kotakKecil}"><option value="">Semua</option><option value="sudah">Sudah diatur</option><option value="belum">Belum diatur</option></select>
             </label>`}
         <span id="jumlahAtur" class="col-span-2 w-full whitespace-nowrap text-sm text-zinc-500 dark:text-zinc-400 md:col-span-1 md:w-auto">${daftar.length} ${label}</span>
