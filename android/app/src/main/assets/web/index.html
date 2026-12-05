@@ -5,9 +5,10 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>Islamic MAN Keerom</title>
   <!-- Saat build, aset ini dibuat oleh tools/siapkan-aset.mjs. Saat pengembangan di browser tanpa aset, tampilan polos tapi fungsinya jalan. -->
-  <link rel="stylesheet" href="app.css">
   <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
   <link rel="stylesheet" href="vendor/fonts/jakarta.css">
+  <!-- app.css (Tailwind) harus dimuat SETELAH Font Awesome supaya class seperti hidden menang atas display bawaan ikon -->
+  <link rel="stylesheet" href="app.css">
   <link rel="stylesheet" href="css/gaya.css">
   <script src="js/aksen.js"></script>
   <script>
