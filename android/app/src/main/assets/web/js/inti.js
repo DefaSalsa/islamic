@@ -376,20 +376,20 @@
     el('infoAkun').innerHTML = akun ? `
       <div class="md:hidden"><p class="break-words text-sm font-bold">${esc(akun.nama || akun.username)}</p>${murid && akun.kelas ? `<p class="break-words text-xs text-zinc-500 dark:text-zinc-400">Kelas ${esc(akun.kelas)}</p>` : ''}</div>
       <p class="hidden text-sm text-zinc-500 dark:text-zinc-400 md:block"><i class="fa-solid fa-user-circle mr-1"></i>${esc(akun.nama || akun.username)}${kelas}</p>` : '';
-    el('infoAkun').classList.toggle('hidden', !akun);
     const keluar = el('tombolKeluar');
     keluar.className = 'btn-press shrink-0 items-center gap-2 rounded-lg text-sm font-semibold text-zinc-600 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-900 ' +
       (!akun ? 'hidden' : pengelola ? 'flex h-10 w-10 justify-center md:h-auto md:w-auto md:px-3 md:py-2' : 'hidden px-3 py-2 md:flex');
     keluar.querySelector('span').className = pengelola ? 'hidden md:inline' : '';
     el('tautanMasuk').className = 'shrink-0 items-center gap-2 rounded-lg px-2.5 py-2 text-sm font-semibold text-teal-700 hover:bg-teal-50 dark:text-teal-300 dark:hover:bg-teal-950 md:px-3 ' + (akun ? 'hidden' : 'flex');
-    if (!akun) { el('infoAkun').className = 'hidden'; } else { el('infoAkun').className = 'min-w-0 flex-1 text-right leading-snug md:flex-none'; }
+    if (!akun) { el('infoAkun').innerHTML = ''; el('infoAkun').className = 'flex-1'; } else { el('infoAkun').className = 'min-w-0 flex-1 text-right leading-snug md:flex-none'; }
 
     const kaki = el('kaki');
     kaki.classList.toggle('pb-28', pengelola);
     kaki.classList.toggle('md:pb-6', pengelola);
 
     const tanda = akun ? akun.role + (akun.admin ? '+admin' : '') : '';
-    if (tanda !== menuTerpasang) {
+    if (!akun) { wadah.innerHTML = ''; el('menuHeader').innerHTML = ''; }
+    if (akun && tanda !== menuTerpasang) {
       menuTerpasang = tanda;
       // Semua peran: bar menu (laptop) dan kapsul (HP)
       el('menuHeader').innerHTML = '';
